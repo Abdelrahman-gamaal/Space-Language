@@ -1,0 +1,117 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <style>
+      body {
+        margin: 0;
+        background: #0f172a;
+        font-family: Segoe UI;
+      }
+
+      svg {
+        width: 100vw;
+        height: 100vh;
+      }
+
+      .link {
+        fill: none;
+        stroke: #94a3b8;
+        stroke-width: 2px;
+      }
+
+      .node rect {
+        rx: 10;
+        ry: 10;
+        stroke: #1e293b;
+        stroke-width: 2px;
+        filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.4));
+      }
+
+      .node text {
+        fill: white;
+        font-size: 13px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+
+  <body>
+    <svg></svg>
+
+    <script>
+      d3.json("ast.json").then((data) => {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+
+        const svg = d3.select("svg");
+
+        const g = svg.append("g").attr("transform", "translate(100,50)");
+
+        //  zoom
+        svg.call(
+          d3
+            .zoom()
+            .scaleExtent([0.5, 2])
+            .on("zoom", (event) => {
+              g.attr("transform", event.transform);
+            }),
+        );
+
+        //  layout عمودي (من فوق لتحت)
+        const tree = d3.tree().size([width - 200, height - 100]);
+
+        const root = d3.hierarchy(data);
+        tree(root);
+
+        //  links عمودية
+        g.selectAll(".link")
+          .data(root.links())
+          .join("path")
+          .attr("class", "link")
+          .attr(
+            "d",
+            d3
+              .linkVertical()
+              .x((d) => d.x)
+              .y((d) => d.y),
+          );
+
+        //  nodes
+        const node = g
+          .selectAll(".node")
+          .data(root.descendants())
+          .join("g")
+          .attr("class", "node")
+          .attr("transform", (d) => `translate(${d.x},${d.y})`);
+
+        // 🎨 ألوان حسب النوع
+        function getColor(name) {
+          if (name.includes("Declaration")) return "#22c55e";
+          if (name.includes("Assignment")) return "#eab308";
+          if (name.includes("Command")) return "#a855f7";
+          if (name.includes("Operator")) return "#f97316";
+          return "#3b82f6";
+        }
+
+        //  box
+        node
+          .append("rect")
+          .attr("x", -60)
+          .attr("y", -15)
+          .attr("width", 120)
+          .attr("height", 30)
+          .attr("fill", (d) => getColor(d.data.name));
+
+        //  text
+        node
+          .append("text")
+          .attr("text-anchor", "middle")
+          .attr("dy", "0.35em")
+          .text((d) => d.data.name);
+      });
+    </script>
+  </body>
+</html>

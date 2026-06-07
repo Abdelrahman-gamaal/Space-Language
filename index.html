@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space Language IDE</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+      <div class="logo-box">
+        <div class="logo-icon">🚀</div>
+
+        <div>
+          <h1>Space Language</h1>
+          <p>Futuristic Compiler IDE</p>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="compile-btn">⚡ Compile</button>
+
+        <button class="run-btn">▶ Run</button>
+
+        <button class="clear-btn">🗑 Clear</button>
+      </div>
+    </header>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="workspace">
+      <!-- LEFT SIDE -->
+
+      <section class="left-panel">
+        <!-- CODE EDITOR -->
+
+        <div class="panel editor-panel">
+          <div class="panel-header cyan">
+            <span>●</span>
+            Code Editor
+          </div>
+
+          <div class="editor-body">
+            <div class="line-numbers">1</div>
+
+            <textarea id="code-editor" spellcheck="false"></textarea>
+          </div>
+        </div>
+
+        <!-- OUTPUT -->
+
+        <div class="panel console-panel">
+          <div class="panel-header cyan">
+            <span>●</span>
+            Output Console
+          </div>
+
+          <div class="console-body">
+            <div class="console-icon">⌲</div>
+
+            <p>Ready to execute...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDE -->
+
+      <aside class="right-panel">
+        <!-- TOKENS -->
+
+        <div class="panel">
+          <div class="panel-header purple">
+            <span>●</span>
+            Tokens
+          </div>
+
+          <div class="tokens-body">
+            <div class="token-item">
+              <span>unit</span>
+              <span>DATATYPE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BYTECODE -->
+
+        <div class="panel">
+          <div class="panel-header green">
+            <span>●</span>
+            Bytecode
+          </div>
+
+          <div class="bytecode-body">
+            <div class="byte-line">
+              <span>0x0000</span>
+              <span>PUSH</span>
+              <span>3</span>
+            </div>
+
+            <div class="byte-line">
+              <span>0x0002</span>
+              <span>STORE</span>
+              <span>x</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AST -->
+
+        <div class="panel ast-panel">
+          <div class="panel-header blue">
+            <span>●</span>
+            Abstract Syntax Tree
+          </div>
+
+          <div class="ast-body">
+            <ul class="tree">
+              <li>
+                <span>Program</span>
+
+                <ul>
+                  <li>
+                    <span>Declaration (x = 3)</span>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

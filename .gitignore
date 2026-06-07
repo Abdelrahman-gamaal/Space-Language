@@ -1,0 +1,38 @@
+# Compiled binaries
+*.exe
+*.out
+*.app
+*.o
+*.so
+*.dylib
+
+# IDE and Editor files
+.vscode/
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.code-workspace
+
+# Generated files
+ast.dot
+ast.json
+bytecode.txt
+*.png
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+
+# Debug files
+.debug/
+*.pdb

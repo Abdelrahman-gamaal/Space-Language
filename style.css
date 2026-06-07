@@ -1,0 +1,797 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #050816;
+  --panel: #0b1023;
+  --panel2: #11182f;
+
+  --border: #1c2f63;
+
+  --cyan: #38bdf8;
+  --purple: #a855f7;
+  --green: #00ff9d;
+  --blue: #60a5fa;
+
+  --text: #dbeafe;
+  --muted: #7c8bb3;
+}
+
+body {
+  min-height: 100vh;
+
+  background:
+    radial-gradient(circle at top left, #13204d 0%, transparent 30%),
+    radial-gradient(circle at bottom right, #220f4d 0%, transparent 30%),
+    var(--bg);
+
+  color: var(--text);
+
+  font-family: "Inter", sans-serif;
+
+  overflow: hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  width: 100%;
+  height: 90px;
+
+  padding: 0 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: rgba(10, 15, 35, 0.65);
+
+  backdrop-filter: blur(14px);
+}
+
+.logo-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-icon {
+  font-size: 40px;
+}
+
+.logo-box h1 {
+  font-family: "Orbitron", sans-serif;
+
+  font-size: 34px;
+
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-box p {
+  color: var(--muted);
+
+  margin-top: 4px;
+
+  font-size: 14px;
+}
+
+/* ================= BUTTONS ================= */
+
+.nav-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-buttons button {
+  border: none;
+
+  padding: 14px 28px;
+
+  border-radius: 14px;
+
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.compile-btn {
+  background: linear-gradient(135deg, #7c3aed, #d946ef);
+
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+.run-btn {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+}
+
+.clear-btn {
+  background: rgba(120, 20, 40, 0.35);
+
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.nav-buttons button:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* ================= WORKSPACE ================= */
+
+.workspace {
+  display: grid;
+
+  grid-template-columns: 2fr 1fr;
+
+  gap: 20px;
+
+  padding: 20px;
+
+  height: calc(100vh - 90px);
+}
+
+/* ================= LEFT ================= */
+
+.left-panel {
+  display: grid;
+
+  grid-template-rows: 1fr 220px;
+
+  gap: 20px;
+}
+
+/* ================= RIGHT ================= */
+
+.right-panel {
+  display: grid;
+
+  grid-template-rows: 200px 180px 1fr;
+
+  gap: 20px;
+}
+
+/* ================= PANEL ================= */
+
+.panel {
+  background: rgba(10, 15, 35, 0.75);
+
+  border: 1px solid rgba(56, 189, 248, 0.15);
+
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 0 30px rgba(56, 189, 248, 0.08),
+    inset 0 0 30px rgba(255, 255, 255, 0.02);
+}
+
+.panel-header {
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 22px;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.panel-header span {
+  font-size: 14px;
+}
+
+.cyan {
+  color: var(--cyan);
+}
+
+.purple {
+  color: #d8b4fe;
+}
+
+.green {
+  color: var(--green);
+}
+
+.blue {
+  color: var(--blue);
+}
+
+/* ================= EDITOR ================= */
+
+.editor-body {
+  display: flex;
+
+  height: calc(100% - 64px);
+}
+
+.line-numbers {
+  width: 50px;
+
+  padding-top: 18px;
+
+  text-align: center;
+
+  color: #526089;
+
+  background: rgba(255, 255, 255, 0.02);
+
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+#code-editor {
+  flex: 1;
+
+  resize: none;
+
+  border: none;
+  outline: none;
+
+  padding: 18px;
+
+  background: transparent;
+
+  color: #dbeafe;
+
+  font-size: 16px;
+
+  font-family: monospace;
+
+  line-height: 1.8;
+}
+
+/* ================= TOKENS ================= */
+
+.tokens-body {
+  padding: 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  overflow-y: auto;
+
+  height: calc(100% - 64px);
+}
+
+.token-item {
+  background: rgba(168, 85, 247, 0.08);
+
+  border: 1px solid rgba(168, 85, 247, 0.18);
+
+  border-radius: 12px;
+
+  padding: 12px 14px;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: #e9d5ff;
+
+  font-size: 14px;
+}
+
+/* ================= BYTECODE ================= */
+
+.bytecode-body {
+  padding: 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  font-family: monospace;
+}
+
+.byte-line {
+  display: grid;
+
+  grid-template-columns: 100px 1fr 1fr;
+
+  color: #86efac;
+
+  font-size: 14px;
+}
+
+/* ================= AST ================= */
+
+.ast-body {
+  padding: 20px;
+
+  overflow-y: auto;
+
+  height: calc(100% - 64px);
+}
+
+.tree ul {
+  padding-left: 22px;
+}
+
+.tree li {
+  list-style: none;
+
+  margin: 12px 0;
+
+  position: relative;
+}
+
+.tree li::before {
+  content: "";
+
+  position: absolute;
+
+  top: -8px;
+  left: -14px;
+
+  width: 1px;
+  height: 30px;
+
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.tree span {
+  display: inline-block;
+
+  padding: 10px 14px;
+
+  border-radius: 12px;
+
+  background: rgba(96, 165, 250, 0.08);
+
+  border: 1px solid rgba(96, 165, 250, 0.18);
+
+  color: #bfdbfe;
+
+  font-size: 14px;
+}
+
+/* ================= CONSOLE ================= */
+
+.console-body {
+  height: calc(100% - 64px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: #6b7aa8;
+}
+
+.console-icon {
+  font-size: 42px;
+
+  margin-bottom: 10px;
+}
+
+/* ================= SCROLL ================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+
+  border-radius: 20px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1200px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .right-panel {
+    grid-template-rows: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 20px;
+
+    height: auto;
+
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .workspace {
+    height: auto;
+  }
+
+  body {
+    overflow: auto;
+  }
+
+  .nav-buttons {
+    width: 100%;
+  }
+
+  .nav-buttons button {
+    flex: 1;
+  }
+
+  .logo-box h1 {
+    font-size: 26px;
+  }
+}
+/* ================= ANIMATED GRID ================= */
+
+body::before {
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+
+  background-size: 40px 40px;
+
+  mask-image: radial-gradient(circle at center, black 30%, transparent 90%);
+
+  pointer-events: none;
+
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  from {
+    transform: translateY(0px);
+  }
+
+  to {
+    transform: translateY(40px);
+  }
+}
+
+/* ================= FLOATING GLOW ================= */
+
+body::after {
+  content: "";
+
+  position: fixed;
+
+  width: 500px;
+  height: 500px;
+
+  background: radial-gradient(
+    circle,
+    rgba(168, 85, 247, 0.15),
+    transparent 70%
+  );
+
+  top: -150px;
+  right: -150px;
+
+  filter: blur(50px);
+
+  animation: floatGlow 8s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+@keyframes floatGlow {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(40px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* ================= PANEL HOVER ================= */
+
+.panel {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border 0.35s ease;
+}
+
+.panel:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(56, 189, 248, 0.35);
+
+  box-shadow:
+    0 0 40px rgba(56, 189, 248, 0.15),
+    0 0 90px rgba(168, 85, 247, 0.08);
+}
+
+/* ================= BUTTON EFFECT ================= */
+
+.nav-buttons button {
+  position: relative;
+
+  overflow: hidden;
+}
+
+.nav-buttons button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -100%;
+
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+
+  transition: 0.5s;
+}
+
+.nav-buttons button:hover::before {
+  left: 100%;
+}
+
+/* ================= EDITOR CARET ================= */
+
+#code-editor {
+  caret-color: #00ff9d;
+}
+
+/* ================= CONSOLE GLOW ================= */
+
+.console-body {
+  text-shadow: 0 0 8px rgba(0, 255, 157, 0.35);
+}
+
+/* ================= TOKEN ANIMATION ================= */
+
+.token-item {
+  animation: fadeInUp 0.4s ease;
+}
+
+.byte-line {
+  animation: fadeInUp 0.4s ease;
+}
+
+.tree li {
+  animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* ================= SCROLL GLOW ================= */
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #38bdf8, #a855f7);
+}
+
+/* ================= COMPILE LOADING ================= */
+
+.compile-loading {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+  }
+
+  50% {
+    transform: scale(1.03);
+
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.7);
+  }
+
+  100% {
+    transform: scale(1);
+
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+  }
+}
+
+/* ================= GLASS OVERLAY ================= */
+
+.panel::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent);
+
+  pointer-events: none;
+}
+
+/* ================= AST NODE HOVER ================= */
+
+.tree span {
+  transition: 0.3s;
+}
+
+.tree span:hover {
+  transform: scale(1.05);
+
+  background: rgba(96, 165, 250, 0.16);
+
+  box-shadow: 0 0 18px rgba(96, 165, 250, 0.25);
+}
+
+/* ================= BYTECODE HOVER ================= */
+
+.byte-line {
+  padding: 6px 10px;
+
+  border-radius: 10px;
+
+  transition: 0.25s;
+}
+
+.byte-line:hover {
+  background: rgba(0, 255, 157, 0.08);
+}
+
+/* ================= TOKEN HOVER ================= */
+
+.token-item:hover {
+  transform: translateX(4px);
+
+  background: rgba(168, 85, 247, 0.15);
+}
+
+/* ================= EDITOR FOCUS ================= */
+
+.editor-panel {
+  position: relative;
+}
+
+.editor-panel::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: 24px;
+
+  border: 1px solid transparent;
+
+  transition: 0.35s;
+
+  pointer-events: none;
+}
+
+.editor-panel:focus-within::after {
+  border-color: rgba(0, 255, 157, 0.35);
+
+  box-shadow: 0 0 40px rgba(0, 255, 157, 0.12);
+}
+/* ================= PARTICLES ================= */
+
+.particle {
+  position: fixed;
+
+  width: 3px;
+  height: 3px;
+
+  background: white;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  top: 100vh;
+
+  z-index: -1;
+
+  box-shadow:
+    0 0 10px white,
+    0 0 20px #38bdf8;
+
+  animation: particleMove linear forwards;
+}
+
+@keyframes particleMove {
+  from {
+    transform: translateY(0px) scale(1);
+  }
+
+  to {
+    transform: translateY(-120vh) scale(0);
+
+    opacity: 0;
+  }
+}
+
+/* ================= SMOOTH PANEL ENTRY ================= */
+
+.panel {
+  opacity: 0;
+}
+
+/* ================= CONSOLE TEXT ================= */
+
+#typed-output {
+  white-space: pre-line;
+}
+
+/* ================= EDITOR SELECTION ================= */
+
+#code-editor::selection {
+  background: rgba(0, 255, 157, 0.25);
+}
+
+/* ================= GLASS SHINE ================= */
+
+.panel::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -120%;
+
+  width: 120%;
+  height: 100%;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+
+  transition: 0.8s;
+}
+
+.panel:hover::after {
+  left: 120%;
+}
